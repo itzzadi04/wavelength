@@ -2,7 +2,7 @@ const  { sendVerificationEmail } = require(`./sendmail`)
 const User = require("../models/users");
 
 const verifyEmail = async (req,res)=>{
-
+try{
     const{userotp,useremail}= req.body;
 
     const currentuser= await User.findOne({email:useremail});
@@ -24,6 +24,9 @@ const verifyEmail = async (req,res)=>{
     await currentuser.save();
     res.json({"message":`${currentuser.name} verified successfully`})
     console.log(`${currentuser.email} is verified successfully`)
-    };
+    
+}catch(err){res.json({"error":err})}
+}
+;
 
     module.exports= {verifyEmail};
