@@ -1,5 +1,9 @@
 services:
   chat:
+    command: npx nodemon -L main.js
+    volumes:
+      - .:/app
+      - /app/node_modules
     build: .
     ports:
       - "8000:5000"

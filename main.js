@@ -6,7 +6,7 @@ const cors = require(`cors`)
 const app = express()
 const cookieParser=require("cookie-parser")
 const authRoutes = require('./routes/authroutes');
-
+require("axios");
 const { Server } = require("socket.io");
 const { router } = require(`./routes/routes`)
 const mongoose = require(`mongoose`)
@@ -16,7 +16,7 @@ const { handlejoinroom, handlechat, handleexit } = require(`./controller/chat`)
 const { socketauth } = require('./middleware/checksocketauth');
 
 async function main() {
-
+ 
   app.use(express.json())
   app.use(cors({
     origin: process.env.CLIENT_URL,
