@@ -14,9 +14,21 @@ const User = require(`./models/users`)
 const { handlejoinroom, handlechat, handleexit } = require(`./controller/chat`)
 
 const { socketauth } = require('./middleware/checksocketauth');
+const { createClient } = require("redis");
 
-async function main() {
+const redis = createClient({ url: "redis://redis:6379" });
+redis.on("error", (err) => console.log("Redis error:", err.message));
+
  
+
+redis.connect()
+  .then(() => redis.incr("starts"))
+  .then((n) => console.log("App has started", n, "times"));
+async function main() {
+   
+
+
+  
   app.use(express.json())
   app.use(cors({
     origin: process.env.CLIENT_URL,
