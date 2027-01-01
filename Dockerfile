@@ -1,8 +1,9 @@
 FROM node:24-alpine
 WORKDIR /app
+ENV NODE_ENV=production
 COPY package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 COPY . .
+USER node //only node access
 EXPOSE 5000
-# The command that starts your app
 CMD ["node", "main.js"]

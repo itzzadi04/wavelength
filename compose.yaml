@@ -1,9 +1,6 @@
 services:
   chat:
-    command: npx nodemon -L main.js
-    volumes:
-      - .:/app
-      - /app/node_modules
+    # command: npx nodemon -L main.js no need
     build: .
     ports:
       - "8000:5000"
@@ -14,6 +11,6 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis-data:/data
- 
+
 volumes:
   redis-data:
